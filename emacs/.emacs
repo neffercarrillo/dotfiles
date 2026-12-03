@@ -129,6 +129,9 @@
        "#+STARTUP: overview\n\n"))
     (message "Org header added.")))
 
+(setq org-todo-keywords
+      '((sequence "TODO(t)" "IN-PROGRESS(i)" "WAITING-FOR(w)" "|" "DONE(d)" "CANCELED(c)")))
+
 ;; dired
 (setq dired-listing-switches "-la --group-directories-first")
 
