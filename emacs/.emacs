@@ -402,6 +402,29 @@ In Org mode, use the current heading, excluding Org timestamps."
                (expand-file-name path)))
       (message "Created: %s" path))))
 
+(defun my/compile-by-language ()
+  "Compile the current file using a command chosen from its major mode."
+  (interactive)
+  (let* ((file (buffer-file-name))
+         (base (and file (shell-quote-argument (file-name-nondirectory file))))
+         (exe  (and file (shell-quote-argument (file-name-sans-extension
+                                                (file-name-nondirectory file)))))
+         (cmd
+          (pcase major-mode
+            ((or 'python-mode 'python-ts-mode) (format "python3 %s" base))
+            ((or 'c-mode 'c-ts-mode)           (format "gcc -Wall -g -o %s %s" exe base))
+            ((or 'c++-mode 'c++-ts-mode)       (format "g++ -Wall -g -o %s %s" exe base))
+            ((or 'sh-mode 'bash-ts-mode)       (format "bash %s" base))
+            ('go-mode                          "go run .")
+            ('rust-mode                        "cargo run")
+            ('java-mode                        (format "javac %s" base))
+            (_ nil))))
+    (if cmd
+        (compile cmd)
+      ;; No known mapping: fall back to the normal prompt.
+      (call-interactively #'compile))))
+
+(global-set-key (kbd "<f5>") #'my/compile-by-language)
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
