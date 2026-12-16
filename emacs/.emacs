@@ -88,7 +88,7 @@
 ;; (setq tab-bar-tab-hints t)                                                      ;; Show the tab number before each name, so you can press M-1 ... M-9 style numbers (or C-x t t and the number) to jump quickly.
 ;; (setq tab-bar-show 1)                                                           ;; Hide the bar when there's only one tab.
 ;; (setq tab-bar-new-tab-choice "*scratch*")                                       ;; Give new tabs a name based on the current buffer instead of "Tab 2".
-
+(display-time-mode 1)
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
 ;; packages
